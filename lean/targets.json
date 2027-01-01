@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c",
-      "source": {
-        "revision": "cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
-        "path": "README.md",
-        "sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
-        "authors": [
-          "Branko Grünbaum"
-        ],
-        "locator": "Open Problem Garden 46940, first discussion paragraph, sharpness for acyclic coloring",
-        "prior_credit": "Postle, Smith-Roberge and Vicenzo credit the construction to Branko Grünbaum on page three."
-      },
       "reading": {
         "en": {
           "statement": "Some finite simple planar graph has no proper vertex coloring with at most four colors in which each cycle uses at least three colors.",
@@ -35,7 +23,43 @@
           "title": "平面图的无圈着色有时需要超过四种颜色",
           "value": "这个例子说明 Borodin 定理的公共调色板不能缩减为四种颜色。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty graph and isolated vertices alone cannot witness failure. The statement makes no claim about the order of the example.",
+        "correspondence": {
+          "conclusion": "This example shows that the common palette in Borodin’s theorem cannot be reduced to four.",
+          "correspondence": "Arcs are indexed by ordered pairs. Either direction gives a drawing of each undirected edge, and the intersection condition applies to distinct undirected edges. The common colors are the natural numbers strictly below the given bound. A cycle using at most two colors lies in one of the induced subgraphs, and every cycle of such a subgraph uses at most two colors. Negating the entire coloring property records a counterexample.",
+          "definitions": "Graphs are finite, undirected and simple. A planar drawing has distinct vertex points and simple edge arcs whose interiors meet no vertex or other edge. Adjacent vertices must receive different colors. One common palette is available at all vertices. Acyclic means that every pair of colors induces a forest.",
+          "hypotheses": "A finite simple planar graph witnessing failure of the universal coloring property.",
+          "reviewer": "site-review-Z0_ElfXZZEm3JaYBSJnLzFzrNNwfgDDFcAMke-E2jcw",
+          "scope": "The empty graph and isolated vertices alone cannot witness failure. The statement makes no claim about the order of the example.",
+          "source_statement": "Some finite simple planar graph has no proper vertex coloring with at most four colors in which each cycle uses at least three colors."
+        },
+        "dependencies": "SimpleGraph, finite vertex types, continuous injective arcs in the real plane, and natural number color labels. The induced two-color subgraphs use SimpleGraph.IsAcyclic.",
+        "domains": "A finite simple planar graph witnessing failure of the universal coloring property.",
+        "evidence": {
+          "audit_sha256": "da97ebdd461a4ca550791372abf9bf18c38e09fb6392e5315b6e844bfdaca0f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "848702ebccb5154a8738ef78ae40451ce7adddf108177a7a2dc3d6b779aa5fdd"
+        },
+        "nonvacuity": "The planar example is documented in the cited construction and identified in the cited survey passage.",
+        "preparer": "site-publication-cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+        "reviewer": "site-review-Z0_ElfXZZEm3JaYBSJnLzFzrNNwfgDDFcAMke-E2jcw",
+        "source_sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
+        "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c"
+      },
+      "source": {
+        "authors": [
+          "Branko Grünbaum"
+        ],
+        "locator": "Open Problem Garden 46940, first discussion paragraph, sharpness for acyclic coloring",
+        "path": "README.md",
+        "prior_credit": "Postle, Smith-Roberge and Vicenzo credit the construction to Branko Grünbaum on page three.",
+        "revision": "cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+        "sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc"
+      },
+      "state": "ready",
+      "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c"
     }
   }
 }

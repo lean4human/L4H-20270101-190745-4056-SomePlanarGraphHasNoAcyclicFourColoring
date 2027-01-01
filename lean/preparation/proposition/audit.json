@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Shared endpoints remain allowed because the disjointness conditions are tested on open interiors.",
+      "clause": "plane",
+      "conclusion": "This drawing gives a plane embedding whose edges meet only at shared endpoints.",
+      "definitions": "Distinct vertex positions and continuous injective arcs specify a planar drawing with the displayed endpoints.",
+      "dependencies": "Each undirected edge can use either of its supplied oriented arcs when checking the drawing.",
+      "hypotheses": "Each edge interior misses all vertices and distinct unordered edges have disjoint interiors.",
+      "nonvacuity": "A four-cycle admits the drawing by four straight edges of a square.",
+      "quantifiers": "The existential witness includes a finite vertex type and simple planar graph.",
+      "scope_and_credit": "All four theorem types and the conjecture are about planar graphs in the fixed article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coloring using fewer colors is included by injecting its values into the permitted palette.",
+      "clause": "bound",
+      "conclusion": "Lack of an acyclic four-coloring is independent of the existence of a proper four-coloring.",
+      "definitions": "A natural color smaller than 4 belongs to the designated common palette.",
+      "dependencies": "Relabeling a finite palette preserves adjacency inequalities and induced color classes.",
+      "hypotheses": "The target does not prescribe varying lists or require that every available color actually occurs.",
+      "nonvacuity": "One color suffices for an isolated vertex, and an acyclic square coloring uses three.",
+      "quantifiers": "The selected graph excludes every coloring drawn from the common four-color palette.",
+      "scope_and_credit": "The common-palette reading is the one given for the acyclic four-color obstruction in the assigned article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The alternating two-coloring of a four-cycle fails, while a proper three-coloring of it passes.",
+      "clause": "acyclic",
+      "conclusion": "A cycle using only two colors violates the induced-subgraph condition, and every such violation is a cycle of the original graph.",
+      "definitions": "The induced subgraph on the union of the two color classes must contain no cycle.",
+      "dependencies": "Using an induced subgraph retains all edges of a potentially two-colored cycle.",
+      "hypotheses": "The separate properness requirement forbids adjacent vertices from sharing their color.",
+      "nonvacuity": "A proper three-color assignment around a planar square shows the condition is realizable.",
+      "quantifiers": "For each chosen coloring the condition is tested on every pair of natural number colors.",
+      "scope_and_credit": "The acyclic convention matches the later explanation on page three and the fixed article’s terminology.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "848702ebccb5154a8738ef78ae40451ce7adddf108177a7a2dc3d6b779aa5fdd",
+  "repository": "lean4human/L4H-20270101-190745-4056-SomePlanarGraphHasNoAcyclicFourColoring",
+  "reviewer_operation": "site-review-Z0_ElfXZZEm3JaYBSJnLzFzrNNwfgDDFcAMke-E2jcw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sharpness sentence says that a planar graph can require more than four colors for acyclic coloring. The later source on page three credits Grünbaum’s construction. The clause audit retains the planar domain, the relevant quantifier order, the coloring restrictions and the original palette or list bound.",
+  "source_digest": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
+  "target_id": "proposition"
+}

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "planar graph",
+      "id": "plane",
+      "lean_fragment": "plane46940 G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4-colourable",
+      "id": "bound",
+      "lean_fragment": "¬ palette46940 G 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "acyclically",
+      "id": "acyclic",
+      "lean_fragment": "(G.induce {v | c v = i ∨ c v = j}).IsAcyclic",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+  "reading": {
+    "en": {
+      "contribution": "This example shows that the common palette in Borodin’s theorem cannot be reduced to four.",
+      "credit": "Postle, Smith-Roberge and Vicenzo credit the construction to Branko Grünbaum on page three.",
+      "motivation": "Four colors suffice for ordinary planar coloring.",
+      "statement": "Some finite simple planar graph has no proper vertex coloring with at most four colors in which each cycle uses at least three colors.",
+      "title": "Four colors can fail for acyclic planar coloring"
+    },
+    "zh": {
+      "contribution": "这个例子说明 Borodin 定理的公共调色板不能缩减为四种颜色。",
+      "credit": "Postle、Smith-Roberge 和 Vicenzo 在第三页将这个构造归于 Branko Grünbaum。",
+      "motivation": "四种颜色足以给平面图作普通的正常着色。",
+      "statement": "存在一张有限简单平面图，无法用至多四种颜色给顶点着色，同时使相邻顶点颜色不同且每个圈都用到至少三种颜色。",
+      "title": "平面图的无圈着色有时需要超过四种颜色"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-190745-4056-SomePlanarGraphHasNoAcyclicFourColoring",
+  "review_scope": {
+    "boundary_cases": "The empty graph and isolated vertices alone cannot witness failure. The statement makes no claim about the order of the example.",
+    "correspondence": {
+      "conclusion": "This example shows that the common palette in Borodin’s theorem cannot be reduced to four.",
+      "correspondence": "Arcs are indexed by ordered pairs. Either direction gives a drawing of each undirected edge, and the intersection condition applies to distinct undirected edges. The common colors are the natural numbers strictly below the given bound. A cycle using at most two colors lies in one of the induced subgraphs, and every cycle of such a subgraph uses at most two colors. Negating the entire coloring property records a counterexample.",
+      "definitions": "Graphs are finite, undirected and simple. A planar drawing has distinct vertex points and simple edge arcs whose interiors meet no vertex or other edge. Adjacent vertices must receive different colors. One common palette is available at all vertices. Acyclic means that every pair of colors induces a forest.",
+      "hypotheses": "A finite simple planar graph witnessing failure of the universal coloring property.",
+      "reviewer": "site-review-Z0_ElfXZZEm3JaYBSJnLzFzrNNwfgDDFcAMke-E2jcw",
+      "scope": "The empty graph and isolated vertices alone cannot witness failure. The statement makes no claim about the order of the example.",
+      "source_statement": "Some finite simple planar graph has no proper vertex coloring with at most four colors in which each cycle uses at least three colors."
+    },
+    "dependencies": "SimpleGraph, finite vertex types, continuous injective arcs in the real plane, and natural number color labels. The induced two-color subgraphs use SimpleGraph.IsAcyclic.",
+    "domains": "A finite simple planar graph witnessing failure of the universal coloring property.",
+    "nonvacuity": "The planar example is documented in the cited construction and identified in the cited survey passage.",
+    "preparer": "site-publication-cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+    "reviewer": "site-review-Z0_ElfXZZEm3JaYBSJnLzFzrNNwfgDDFcAMke-E2jcw",
+    "source_sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
+    "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Branko Grünbaum"
+    ],
+    "locator": "Open Problem Garden 46940, first discussion paragraph, sharpness for acyclic coloring",
+    "path": "README.md",
+    "prior_credit": "Postle, Smith-Roberge and Vicenzo credit the construction to Branko Grünbaum on page three.",
+    "revision": "cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+    "sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc"
+  },
+  "source_digest": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
+  "sources": {
+    "README.md": {
+      "sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\ndef plane46940 {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (p : V → ℝ × ℝ) (a : V → V → ℝ → ℝ × ℝ), Function.Injective p ∧\n    (∀ u v, G.Adj u v →\n      ContinuousOn (a u v) (Set.Icc 0 1) ∧ Set.InjOn (a u v) (Set.Icc 0 1) ∧\n      a u v 0 = p u ∧ a u v 1 = p v ∧\n      ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ w, a u v t ≠ p w) ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y →\n      ∀ s ∈ Set.Ioo (0 : ℝ) 1, ∀ t ∈ Set.Ioo (0 : ℝ) 1,\n      a u v s = a x y t → (u = x ∧ v = y) ∨ (u = y ∧ v = x)\n\ndef proper46940 {V : Type} (G : SimpleGraph V) (c : V → ℕ) : Prop :=\n  ∀ u v, G.Adj u v → c u ≠ c v\n\ndef acyclic46940 {V : Type} (G : SimpleGraph V) (c : V → ℕ) : Prop :=\n  proper46940 G c ∧ ∀ i j : ℕ, (G.induce {v | c v = i ∨ c v = j}).IsAcyclic\n\ndef palette46940 {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ c : V → ℕ, (∀ v, c v < k) ∧ acyclic46940 G c\n\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), plane46940 G ∧ ¬ palette46940 G 4\n",
+    "state": "preparing",
+    "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c"
+  },
+  "target_id": "proposition"
+}
