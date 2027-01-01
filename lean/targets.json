@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-190745-4056-SomePlanarGraphHasNoAcyclicFourColoring",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "91c19497b41ca4ba0f0126ca0ed0585ab7be9a160adc35f68f9fb8bb232f864c",
+      "source": {
+        "revision": "cfb21511f8a7251e9f887ba5ad017fbbcea48cba",
+        "path": "README.md",
+        "sha256": "6c8f9aca4d0e7c2227d69325a759c19de7d725aaae1452cb0499d77e68e8ccfc",
+        "authors": [
+          "Branko Grünbaum"
+        ],
+        "locator": "Open Problem Garden 46940, first discussion paragraph, sharpness for acyclic coloring",
+        "prior_credit": "Postle, Smith-Roberge and Vicenzo credit the construction to Branko Grünbaum on page three."
+      },
+      "reading": {
+        "en": {
+          "statement": "Some finite simple planar graph has no proper vertex coloring with at most four colors in which each cycle uses at least three colors.",
+          "title": "Four colors can fail for acyclic planar coloring",
+          "value": "This example shows that the common palette in Borodin’s theorem cannot be reduced to four."
+        },
+        "zh": {
+          "statement": "存在一张有限简单平面图，无法用至多四种颜色给顶点着色，同时使相邻顶点颜色不同且每个圈都用到至少三种颜色。",
+          "title": "平面图的无圈着色有时需要超过四种颜色",
+          "value": "这个例子说明 Borodin 定理的公共调色板不能缩减为四种颜色。"
+        }
+      }
+    }
+  }
 }
